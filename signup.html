@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회원가입 | 지노디 디자인스튜디오</title>
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #141414;
+      color: #222222;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 400;
+      color: #b0b0b0;
+      letter-spacing: 0.02em;
+    }
+
+    /* Card Container */
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: #ffffff;
+      padding: 44px 40px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .auth-title {
+      font-size: 24px;
+      font-weight: 800;
+      text-align: center;
+      color: #111111;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-desc {
+      margin-top: 8px;
+      font-size: 12px;
+      text-align: center;
+      color: #767676;
+      margin-bottom: 28px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #222222;
+      margin-bottom: 7px;
+    }
+
+    .form-label .req {
+      color: #c93b3b;
+      margin-left: 2px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      background-color: #ededed;
+      border: 1px solid transparent;
+      font-size: 13px;
+      color: #111111;
+      outline: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .form-input::placeholder {
+      color: #8f8f8f;
+    }
+
+    .form-input:focus {
+      background-color: #f6f6f6;
+      border-color: #222222;
+    }
+
+    .input-wrap .form-input {
+      padding-right: 42px;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #666666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .toggle-pw:hover {
+      color: #111111;
+    }
+
+    .field-msg {
+      margin-top: 6px;
+      font-size: 11px;
+      min-height: 14px;
+      color: #767676;
+    }
+
+    .field-msg.error {
+      color: #c93b3b;
+    }
+
+    .field-msg.success {
+      color: #257a4a;
+    }
+
+    /* Terms */
+    .terms-box {
+      margin-top: 20px;
+      padding: 14px;
+      background-color: #f7f7f7;
+      border: 1px solid #e6e6e6;
+    }
+
+    .term-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #444444;
+    }
+
+    .term-row + .term-row {
+      margin-top: 9px;
+    }
+
+    .term-row.all {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e0e0e0;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #222222;
+      cursor: pointer;
+    }
+
+    .term-link {
+      font-size: 11px;
+      color: #767676;
+      text-decoration: underline;
+    }
+
+    .term-link:hover {
+      color: #111111;
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      height: 46px;
+      margin-top: 24px;
+      background-color: #262626;
+      color: #ffffff;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #111111;
+    }
+
+    /* Footer Links */
+    .auth-footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 12px;
+    }
+
+    .auth-footer a {
+      color: #222222;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .auth-footer .divider {
+      color: #d0d0d0;
+      font-size: 11px;
+      user-select: none;
+    }
+
+    @media (max-width: 480px) {
+      .auth-card {
+        padding: 36px 24px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 브랜드 로고 -->
+  <a href="index.html" class="brand-header">
+    <div class="brand-logo">JINODI</div>
+    <div class="brand-sub">지노디 디자인스튜디오</div>
+  </a>
+
+  <!-- 회원가입 카드 -->
+  <main class="auth-card">
+    <h1 class="auth-title">회원가입</h1>
+    <p class="auth-desc">지노디 디자인스튜디오 계정 정보를 입력해 주세요.</p>
+
+    <form id="signupForm" novalidate>
+      <!-- 아이디 -->
+      <div class="form-group">
+        <label for="userId" class="form-label">아이디<span class="req">*</span></label>
+        <input
+          type="text"
+          id="userId"
+          name="userId"
+          class="form-input"
+          placeholder="영문, 숫자 조합 4~16자"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <!-- 이름 -->
+      <div class="form-group">
+        <label for="userName" class="form-label">이름<span class="req">*</span></label>
+        <input
+          type="text"
+          id="userName"
+          name="userName"
+          class="form-input"
+          placeholder="이름을 입력하세요"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <!-- 이메일 -->
+      <div class="form-group">
+        <label for="userEmail" class="form-label">이메일<span class="req">*</span></label>
+        <input
+          type="email"
+          id="userEmail"
+          name="userEmail"
+          class="form-input"
+          placeholder="example@email.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <!-- 비밀번호 -->
+      <div class="form-group">
+        <label for="password" class="form-label">비밀번호<span class="req">*</span></label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="8자 이상 입력하세요"
+            autocomplete="new-password"
+            required
+          />
+          <button type="button" class="toggle-pw" data-target="password" aria-label="비밀번호 표시 전환">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 비밀번호 확인 -->
+      <div class="form-group">
+        <label for="passwordConfirm" class="form-label">비밀번호 확인<span class="req">*</span></label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="passwordConfirm"
+            name="passwordConfirm"
+            class="form-input"
+            placeholder="비밀번호를 다시 입력하세요"
+            autocomplete="new-password"
+            required
+          />
+          <button type="button" class="toggle-pw" data-target="passwordConfirm" aria-label="비밀번호 확인 표시 전환">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <p id="pwMatchMsg" class="field-msg"></p>
+      </div>
+
+      <!-- 약관 동의 -->
+      <div class="terms-box">
+        <div class="term-row all">
+          <label class="checkbox-label">
+            <input type="checkbox" id="agreeAll" />
+            <span>약관 전체 동의</span>
+          </label>
+        </div>
+        <div class="term-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="term-item req-term" id="agreeService" />
+            <span>[필수] 이용약관 동의</span>
+          </label>
+          <a href="#" class="term-link">보기</a>
+        </div>
+        <div class="term-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="term-item req-term" id="agreePrivacy" />
+            <span>[필수] 개인정보 수집 및 이용 동의</span>
+          </label>
+          <a href="#" class="term-link">보기</a>
+        </div>
+        <div class="term-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="term-item" id="agreeMarketing" />
+            <span>[선택] 마케팅 정보 수신 동의</span>
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">회원가입</button>
+    </form>
+
+    <!-- 하단 링크 -->
+    <div class="auth-footer">
+      <a href="login.html">로그인</a>
+      <span class="divider">|</span>
+      <a href="index.html">메인으로</a>
+      <span class="divider">|</span>
+      <a href="contact.html">간편문의</a>
+    </div>
+  </main>
+
+  <script>
+    // 비밀번호 표시/숨기기 토글
+    document.querySelectorAll('.toggle-pw').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.target);
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        btn.style.color = isPassword ? '#111111' : '#666666';
+      });
+    });
+
+    // 비밀번호 일치 실시간 체크
+    const pwInput = document.getElementById('password');
+    const pwConfirmInput = document.getElementById('passwordConfirm');
+    const pwMatchMsg = document.getElementById('pwMatchMsg');
+
+    function checkPasswordMatch() {
+      const pw = pwInput.value;
+      const confirm = pwConfirmInput.value;
+      if (!confirm) {
+        pwMatchMsg.textContent = '';
+        pwMatchMsg.className = 'field-msg';
+        return;
+      }
+      if (pw === confirm) {
+        pwMatchMsg.textContent = '비밀번호가 일치합니다.';
+        pwMatchMsg.className = 'field-msg success';
+      } else {
+        pwMatchMsg.textContent = '비밀번호가 일치하지 않습니다.';
+        pwMatchMsg.className = 'field-msg error';
+      }
+    }
+
+    pwInput.addEventListener('input', checkPasswordMatch);
+    pwConfirmInput.addEventListener('input', checkPasswordMatch);
+
+    // 약관 전체 동의
+    const agreeAll = document.getElementById('agreeAll');
+    const termItems = document.querySelectorAll('.term-item');
+
+    agreeAll.addEventListener('change', () => {
+      termItems.forEach((item) => {
+        item.checked = agreeAll.checked;
+      });
+    });
+
+    termItems.forEach((item) => {
+      item.addEventListener('change', () => {
+        agreeAll.checked = Array.from(termItems).every((t) => t.checked);
+      });
+    });
+
+    // 폼 제출 검증
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const userId = document.getElementById('userId').value.trim();
+      const userName = document.getElementById('userName').value.trim();
+      const userEmail = document.getElementById('userEmail').value.trim();
+      const pw = pwInput.value;
+      const pwConfirm = pwConfirmInput.value;
+
+      if (!userId || !userName || !userEmail || !pw || !pwConfirm) {
+        alert('필수 입력 항목을 모두 작성해 주세요.');
+        return;
+      }
+
+      if (pw.length < 8) {
+        alert('비밀번호는 8자 이상으로 입력해 주세요.');
+        pwInput.focus();
+        return;
+      }
+
+      if (pw !== pwConfirm) {
+        alert('비밀번호가 일치하지 않습니다.');
+        pwConfirmInput.focus();
+        return;
+      }
+
+      const requiredChecked = Array.from(document.querySelectorAll('.req-term')).every((t) => t.checked);
+      if (!requiredChecked) {
+        alert('필수 약관에 동의해 주세요.');
+        return;
+      }
+
+      alert('회원가입이 완료되었습니다. 로그인 페이지로 이동합니다.');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

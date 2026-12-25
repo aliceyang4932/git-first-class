@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>간편문의 모달 팝업</title>
+  <style>
+    :root {
+      --modal-bg: #ffffff;
+      --modal-text: #191919;
+      --modal-muted: #767676;
+      --modal-line: #e5e5e5;
+      --field-bg: #e9eaec;
+      --btn-submit: #2b2b2b;
+      --btn-close: #8e8e8e;
+      --danger: #d92d20;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      color: var(--modal-text);
+      background: #141414;
+    }
+
+    /* 테스트용 트리거 버튼 (실제 적용 시 기존 [간편문의] 버튼에 id="openInquiryModal" 부여) */
+    .demo-trigger-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .demo-open-btn {
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: #2b2b2b;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* 모달 백드롭 */
+    .inquiry-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.68);
+    }
+
+    .inquiry-modal.is-open {
+      display: flex;
+    }
+
+    /* 모달 박스 */
+    .inquiry-modal__dialog {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 44px 48px 36px;
+      background: var(--modal-bg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .inquiry-modal__close-x {
+      position: absolute;
+      top: 28px;
+      right: 32px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      font-size: 30px;
+      line-height: 1;
+      color: #555;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .inquiry-modal__close-x:hover {
+      color: var(--modal-text);
+    }
+
+    .inquiry-modal__title {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .inquiry-modal__required-note {
+      margin: 0 0 14px;
+      text-align: right;
+      font-size: 12px;
+      color: var(--modal-muted);
+    }
+
+    .inquiry-modal__required-note em,
+    .inquiry-modal__label em {
+      font-style: normal;
+      color: var(--modal-text);
+      font-weight: 700;
+    }
+
+    /* 폼 행 구성 */
+    .inquiry-form__row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 0;
+      border-top: 1px solid var(--modal-line);
+    }
+
+    .inquiry-form__row--top {
+      align-items: start;
+    }
+
+    .inquiry-form__row--last {
+      border-bottom: 1px solid var(--modal-line);
+    }
+
+    .inquiry-modal__label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--modal-text);
+    }
+
+    .inquiry-form__row--top .inquiry-modal__label {
+      padding-top: 10px;
+    }
+
+    .inquiry-form__control {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--modal-text);
+      background: var(--field-bg);
+      border: 1px solid transparent;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .inquiry-form__control:focus {
+      background: #f3f4f6;
+      border-color: #2b2b2b;
+    }
+
+    .inquiry-form__textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* 파일 첨부 */
+    .inquiry-file__guide {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--modal-muted);
+    }
+
+    .inquiry-file__bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .inquiry-file__input {
+      display: none;
+    }
+
+    .inquiry-file__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      background: #fff;
+      border: 1px solid #d4d4d4;
+      cursor: pointer;
+    }
+
+    .inquiry-file__btn:hover {
+      border-color: #2b2b2b;
+      color: var(--modal-text);
+    }
+
+    .inquiry-file__plus {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      font-size: 13px;
+      line-height: 1;
+      color: #fff;
+      background: #2b2b2b;
+    }
+
+    .inquiry-file__name {
+      font-size: 12px;
+      color: #555;
+      word-break: break-all;
+    }
+
+    .inquiry-file__error {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--danger);
+    }
+
+    /* 하단 버튼 */
+    .inquiry-modal__actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .inquiry-modal__btn {
+      height: 46px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      border: 0;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .inquiry-modal__btn:hover {
+      opacity: 0.9;
+    }
+
+    .inquiry-modal__btn--submit {
+      background: var(--btn-submit);
+    }
+
+    .inquiry-modal__btn--close {
+      background: var(--btn-close);
+    }
+
+    @media (max-width: 640px) {
+      .inquiry-modal__dialog {
+        padding: 32px 20px 28px;
+      }
+
+      .inquiry-modal__title {
+        font-size: 26px;
+      }
+
+      .inquiry-form__row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 14px 0;
+      }
+
+      .inquiry-form__row--top .inquiry-modal__label {
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-trigger-wrap">
+    <button type="button" class="demo-open-btn" id="openInquiryModal">간편문의 열기</button>
+  </div>
+
+  <div
+    class="inquiry-modal"
+    id="inquiryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="inquiryModalTitle"
+    aria-hidden="true"
+  >
+    <div class="inquiry-modal__dialog">
+      <button type="button" class="inquiry-modal__close-x" id="closeInquiryModalX" aria-label="팝업 닫기">
+        &times;
+      </button>
+
+      <h2 class="inquiry-modal__title" id="inquiryModalTitle">간편문의</h2>
+      <p class="inquiry-modal__required-note"><em>*</em> 표시는 필수 입력 항목입니다.</p>
+
+      <form id="inquiryForm" novalidate>
+        <div class="inquiry-form__row">
+          <label class="inquiry-modal__label" for="senderEmail"><em>*</em> 보내는 메일</label>
+          <input
+            type="email"
+            id="senderEmail"
+            name="senderEmail"
+            class="inquiry-form__control"
+            placeholder="답변 받으실 이메일 주소를 입력하세요"
+            required
+          />
+        </div>
+
+        <div class="inquiry-form__row">
+          <label class="inquiry-modal__label" for="senderPhone"><em>*</em> 연락처</label>
+          <input
+            type="tel"
+            id="senderPhone"
+            name="senderPhone"
+            class="inquiry-form__control"
+            placeholder="연락 가능한 전화번호를 입력하세요"
+            required
+          />
+        </div>
+
+        <div class="inquiry-form__row inquiry-form__row--top">
+          <label class="inquiry-modal__label" for="inquiryContent">내용</label>
+          <textarea
+            id="inquiryContent"
+            name="inquiryContent"
+            class="inquiry-form__control inquiry-form__textarea"
+            placeholder="문의하실 내용을 입력하세요"
+          ></textarea>
+        </div>
+
+        <div class="inquiry-form__row inquiry-form__row--top inquiry-form__row--last">
+          <span class="inquiry-modal__label">파일첨부</span>
+          <div>
+            <p class="inquiry-file__guide">최대 50MB까지 업로드가 가능합니다.</p>
+            <div class="inquiry-file__bar">
+              <label for="inquiryFile" class="inquiry-file__btn">
+                <span>파일선택</span>
+                <span class="inquiry-file__plus" aria-hidden="true">+</span>
+              </label>
+              <input type="file" id="inquiryFile" name="inquiryFile" class="inquiry-file__input" />
+              <span class="inquiry-file__name" id="fileNameDisplay"></span>
+            </div>
+            <p class="inquiry-file__error" id="fileErrorDisplay" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="inquiry-modal__actions">
+          <button type="submit" class="inquiry-modal__btn inquiry-modal__btn--submit">신청</button>
+          <button type="button" class="inquiry-modal__btn inquiry-modal__btn--close" id="closeInquiryModalBtn">
+            닫기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
+      const RECEIVER_EMAIL = "contact@jinodi.kr";
+
+      const modal = document.getElementById("inquiryModal");
+      const openBtn = document.getElementById("openInquiryModal");
+      const closeXBtn = document.getElementById("closeInquiryModalX");
+      const closeBtn = document.getElementById("closeInquiryModalBtn");
+      const form = document.getElementById("inquiryForm");
+      const senderEmail = document.getElementById("senderEmail");
+      const senderPhone = document.getElementById("senderPhone");
+      const fileInput = document.getElementById("inquiryFile");
+      const fileNameDisplay = document.getElementById("fileNameDisplay");
+      const fileErrorDisplay = document.getElementById("fileErrorDisplay");
+
+      let lastFocusedElement = null;
+
+      function openModal() {
+        lastFocusedElement = document.activeElement;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        senderEmail.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      }
+
+      openBtn?.addEventListener("click", openModal);
+      closeXBtn?.addEventListener("click", closeModal);
+      closeBtn?.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      fileInput.addEventListener("change", () => {
+        fileErrorDisplay.textContent = "";
+        const file = fileInput.files && fileInput.files[0];
+
+        if (!file) {
+          fileNameDisplay.textContent = "";
+          return;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+          fileInput.value = "";
+          fileNameDisplay.textContent = "";
+          fileErrorDisplay.textContent = "파일 용량이 최대 50MB를 초과했습니다.";
+          return;
+        }
+
+        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+        fileNameDisplay.textContent = `${file.name} (${sizeMB}MB)`;
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        fileErrorDisplay.textContent = "";
+
+        const emailVal = senderEmail.value.trim();
+        const phoneVal = senderPhone.value.trim();
+
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          alert("보내는 메일 주소를 올바르게 입력해 주세요.");
+          senderEmail.focus();
+          return;
+        }
+
+        if (!phoneVal) {
+          alert("연락처를 입력해 주세요.");
+          senderPhone.focus();
+          return;
+        }
+
+        const formData = new FormData(form);
+        formData.append("receiverEmail", RECEIVER_EMAIL);
+
+        console.log("문의 전송 데이터:", Object.fromEntries(formData.entries()));
+        alert("문의가 접수되었습니다.");
+
+        form.reset();
+        fileNameDisplay.textContent = "";
+        closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>

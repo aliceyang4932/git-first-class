@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PORTFOLIO - 지노디 디자인스튜디오 (JINODI DESIGN STUDIO)</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xeicon@2.3.3/xeicon.min.css">
+	<link rel="stylesheet" href="css/common.css">
+	<script src="js/common.js" defer></script>
+<style>
+
+
+</style>
+</head>
+<body>
+	<div id="header-slot"></div>
+
+	<!-- SUB TOP IMAGE AREA -->
+<section id="subTopBanner" class="sub-top-banner" aria-label="PORTFOLIO 상단 영역">
+	<div class="sub-top-banner__bg"></div>
+	<div class="sub-top-banner__inner">
+		<p class="sub-top-banner__eyebrow sub-anim-load" style="--delay: 0.08s;">JINODI DESIGN STUDIO</p>
+		<h2 class="sub-top-banner__title sub-anim-load" style="--delay: 0.18s;">PORTFOLIO</h2>
+	</div>
+</section>
+
+	<!-- SUB CONTENT -->
+	<main id="subContent" class="site-content sub-content" aria-label="PORTFOLIO 본문">
+		<!-- 카테고리 필터 탭 -->
+		<nav class="sticky-subnav sub-anim-load"  style="--delay: 0.22s;" aria-label="포트폴리오 카테고리">
+			<div class="page-container">
+				<div class="tab-bar-wrap" data-tab-group="portfolio-filter">
+					<div class="tab-bar" role="group" aria-label="카테고리 필터">
+						<button type="button" class="tab-pill is-active" data-filter="all" data-label="전체 포트폴리오" aria-pressed="true">전체</button>
+						<button type="button" class="tab-pill" data-filter="homepage" data-label="홈페이지" aria-pressed="false">홈페이지</button>
+						<button type="button" class="tab-pill" data-filter="gui" data-label="GUI" aria-pressed="false">GUI</button>
+						<button type="button" class="tab-pill" data-filter="graphic" data-label="그래픽디자인" aria-pressed="false">그래픽디자인</button>
+						<button type="button" class="tab-pill" data-filter="blog" data-label="네이버블로그" aria-pressed="false">네이버블로그</button>
+						<button type="button" class="tab-pill" data-filter="detail" data-label="상세페이지" aria-pressed="false">상세페이지</button>
+						<button type="button" class="tab-pill" data-filter="etc" data-label="기타" aria-pressed="false">기타</button>
+					</div>
+				</div>
+			</div>
+		</nav>
+
+		<!-- 카테고리 제목 & 개수 표시 + 작업물 목록 -->
+		<section class="portfolio-section" aria-labelledby="categoryHeading">
+			<div class="page-container">
+				<div class="portfolio-header reveal-item">
+					<div>
+						<span id="categoryEyebrow" class="portfolio-header__eyebrow">ALL WORKS</span>
+						<h2 id="categoryHeading" class="portfolio-header__title">전체 포트폴리오</h2>
+					</div>
+					<p id="categoryCount" class="portfolio-header__count" aria-live="polite">
+						총 <strong id="categoryCountNum">6</strong>개 작업물
+					</p>
+				</div>
+
+				<div id="portfolioGrid" class="portfolio-grid reveal-item">
+					<article class="portfolio-card" data-category="homepage">
+						<div class="portfolio-card__thumb">HOMEPAGE PREVIEW</div>
+						<div class="portfolio-card__body">
+							<span class="portfolio-card__cat">홈페이지</span>
+							<h3 class="portfolio-card__title">기업 반응형 웹사이트 구축</h3>
+							<p class="portfolio-card__desc">브랜드 소개와 서비스 안내를 직관적으로 구성한 반응형 사이트입니다.</p>
+						</div>
+					</article>
+
+					<article class="portfolio-card" data-category="gui">
+						<div class="portfolio-card__thumb">GUI PREVIEW</div>
+						<div class="portfolio-card__body">
+							<span class="portfolio-card__cat">GUI</span>
+							<h3 class="portfolio-card__title">모니터링 및 제어 화면 UI</h3>
+							<p class="portfolio-card__desc">상태 가독성과 조작 흐름을 고려해 설계한 화면 인터페이스입니다.</p>
+						</div>
+					</article>
+
+					<article class="portfolio-card" data-category="graphic">
+						<div class="portfolio-card__thumb">GRAPHIC PREVIEW</div>
+						<div class="portfolio-card__body">
+							<span class="portfolio-card__cat">그래픽디자인</span>
+							<h3 class="portfolio-card__title">브랜드 키비주얼 및 그래픽</h3>
+							<p class="portfolio-card__desc">캠페인과 홍보물에 활용할 수 있는 그래픽 디자인 작업입니다.</p>
+						</div>
+					</article>
+
+					<article class="portfolio-card" data-category="blog">
+						<div class="portfolio-card__thumb">BLOG PREVIEW</div>
+						<div class="portfolio-card__body">
+							<span class="portfolio-card__cat">네이버블로그</span>
+							<h3 class="portfolio-card__title">브랜드 공식 블로그 디자인</h3>
+							<p class="portfolio-card__desc">스킨·위젯·본문 포맷을 통일감 있게 맞춘 블로그 디자인입니다.</p>
+						</div>
+					</article>
+
+					<article class="portfolio-card" data-category="detail">
+						<div class="portfolio-card__thumb">DETAIL PAGE PREVIEW</div>
+						<div class="portfolio-card__body">
+							<span class="portfolio-card__cat">상세페이지</span>
+							<h3 class="portfolio-card__title">제품 소개 상세페이지 기획·디자인</h3>
+							<p class="portfolio-card__desc">핵심 특장점과 비교 포인트를 설득력 있게 담은 상세페이지입니다.</p>
+						</div>
+					</article>
+
+					<article class="portfolio-card" data-category="etc">
+						<div class="portfolio-card__thumb">ETC PREVIEW</div>
+						<div class="portfolio-card__body">
+							<span class="portfolio-card__cat">기타</span>
+							<h3 class="portfolio-card__title">맞춤형 디지털 디자인 작업</h3>
+							<p class="portfolio-card__desc">프레젠테이션, 배너, 커스텀 템플릿 등 다양한 제작물입니다.</p>
+						</div>
+					</article>
+				</div>
+
+				<div id="portfolioEmpty" class="portfolio-empty" hidden>
+					선택한 카테고리에 등록된 작업물이 아직 없습니다.
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<div id="footer-slot"></div>
+</body>
+</html>
